@@ -1,0 +1,18 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Local trading data, notes, and exports
+journal.db
+journal.db-wal
+journal.db-shm
+attachments/
+exports/
+config.json
+
+# macOS & editor clutter
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
