@@ -699,3 +699,310 @@ def api_save_drawings(chart_key: str, payload: DrawingsPayload):
             (chart_key, encoded, now),
         )
     return {"status": "ok", "chart_key": chart_key, "updated_at": now}
+
+
+# ---------------------------------------------------------------------------
+# Weekly plans: every ISO week has pages, a page is text and screenshot blocks
+# in any order. Stored in the app database and optionally saved to Obsidian.
+# ---------------------------------------------------------------------------
+import io
+import re
+
+try:
+    from PIL import Image, ImageOps
+except Exception:  # Pillow is optional: without it screenshots are stored as uploaded
+    Image = None
+
+PLAN_DIR = ATTACH_DIR / "plans"
+WEEK_RE = re.compile(r"^(\d{4})-W(\d{2})$")
+MAX_UPLOAD = 25 * 1024 * 1024
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
+
+
+def init_plan_db() -> None:
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS plan_pages (
+                id TEXT PRIMARY KEY,
+                week_key TEXT NOT NULL,
+                title TEXT NOT NULL,
+                position INTEGER NOT NULL DEFAULT 0,
+                blocks TEXT NOT NULL DEFAULT '[]',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_plan_pages_week ON plan_pages(week_key)")
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS plan_images (
+                id TEXT PRIMARY KEY,
+                page_id TEXT NOT NULL,
+                filename TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
+
+
+init_plan_db()
+
+
+class PlanNewPage(BaseModel):
+    title: str = "Untitled"
+
+
+class PlanPagePayload(BaseModel):
+    title: Optional[str] = None
+    blocks: Optional[list[dict]] = None
+
+
+def _week_or_400(week_key: str) -> tuple[int, int]:
+    m = WEEK_RE.match(week_key)
+    if not m:
+        raise HTTPException(status_code=400, detail="Week must look like 2026-W52")
+    try:
+        date.fromisocalendar(int(m[1]), int(m[2]), 1)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="That week does not exist")
+    return int(m[1]), int(m[2])
+
+
+def _page_out(conn: sqlite3.Connection, row: sqlite3.Row) -> dict:
+    files = {
+        r["id"]: r["filename"]
+        for r in conn.execute("SELECT id, filename FROM plan_images WHERE page_id = ?", (row["id"],))
+    }
+    blocks = []
+    for b in json.loads(row["blocks"] or "[]"):
+        if b.get("type") == "image":
+            name = files.get(b.get("image_id"))
+            if not name:
+                continue
+            b = {**b, "url": f"/attachments/plans/{row['id']}/{name}"}
+        blocks.append(b)
+    return {
+        "id": row["id"],
+        "week_key": row["week_key"],
+        "title": row["title"],
+        "position": row["position"],
+        "blocks": blocks,
+        "updated_at": row["updated_at"],
+    }
+
+
+def _clean_blocks(conn: sqlite3.Connection, page_id: str, blocks: list) -> list:
+    known = {r[0] for r in conn.execute("SELECT id FROM plan_images WHERE page_id = ?", (page_id,))}
+    out = []
+    for b in blocks or []:
+        if not isinstance(b, dict):
+            continue
+        bid = str(b.get("id") or uuid.uuid4().hex[:8])[:32]
+        if b.get("type") == "text":
+            out.append({"id": bid, "type": "text", "text": str(b.get("text", ""))[:200_000]})
+        elif b.get("type") == "image" and b.get("image_id") in known:
+            out.append(
+                {"id": bid, "type": "image", "image_id": b["image_id"], "caption": str(b.get("caption", ""))[:500]}
+            )
+    return out
+
+
+@app.get("/api/plans")
+def api_plans():
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            "SELECT id, week_key, title, updated_at FROM plan_pages ORDER BY week_key DESC, position, created_at"
+        ).fetchall()
+    weeks: dict[str, list] = {}
+    for r in rows:
+        weeks.setdefault(r["week_key"], []).append(
+            {"id": r["id"], "title": r["title"], "updated_at": r["updated_at"]}
+        )
+    return {"weeks": [{"week_key": k, "pages": v} for k, v in weeks.items()]}
+
+
+@app.get("/api/plans/{week_key}")
+def api_plan_week(week_key: str):
+    _week_or_400(week_key)
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            "SELECT * FROM plan_pages WHERE week_key = ? ORDER BY position, created_at", (week_key,)
+        ).fetchall()
+        return {"week_key": week_key, "pages": [_page_out(conn, r) for r in rows]}
+
+
+@app.post("/api/plans/{week_key}/pages")
+def api_plan_new_page(week_key: str, payload: PlanNewPage):
+    _week_or_400(week_key)
+    page_id = uuid.uuid4().hex[:10]
+    now = datetime.now().isoformat(timespec="seconds")
+    title = (payload.title or "Untitled").strip()[:120] or "Untitled"
+    first = json.dumps([{"id": uuid.uuid4().hex[:8], "type": "text", "text": ""}])
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        pos = conn.execute(
+            "SELECT COALESCE(MAX(position), -1) + 1 FROM plan_pages WHERE week_key = ?", (week_key,)
+        ).fetchone()[0]
+        conn.execute(
+            "INSERT INTO plan_pages (id, week_key, title, position, blocks, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (page_id, week_key, title, pos, first, now, now),
+        )
+        row = conn.execute("SELECT * FROM plan_pages WHERE id = ?", (page_id,)).fetchone()
+        return _page_out(conn, row)
+
+
+@app.put("/api/plan-pages/{page_id}")
+def api_plan_save_page(page_id: str, payload: PlanPagePayload):
+    now = datetime.now().isoformat(timespec="seconds")
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        row = conn.execute("SELECT * FROM plan_pages WHERE id = ?", (page_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Page not found")
+        title = row["title"] if payload.title is None else (payload.title.strip()[:120] or "Untitled")
+        blocks = row["blocks"] if payload.blocks is None else json.dumps(_clean_blocks(conn, page_id, payload.blocks))
+        conn.execute(
+            "UPDATE plan_pages SET title = ?, blocks = ?, updated_at = ? WHERE id = ?",
+            (title, blocks, now, page_id),
+        )
+    return {"status": "ok", "id": page_id, "updated_at": now}
+
+
+@app.delete("/api/plan-pages/{page_id}")
+def api_plan_delete_page(page_id: str):
+    with sqlite3.connect(DB_PATH) as conn:
+        found = conn.execute("SELECT 1 FROM plan_pages WHERE id = ?", (page_id,)).fetchone()
+        if not found:
+            raise HTTPException(status_code=404, detail="Page not found")
+        conn.execute("DELETE FROM plan_images WHERE page_id = ?", (page_id,))
+        conn.execute("DELETE FROM plan_pages WHERE id = ?", (page_id,))
+    shutil.rmtree(PLAN_DIR / page_id, ignore_errors=True)
+    return {"status": "ok", "id": page_id}
+
+
+def _store_image(content: bytes, ext: str) -> tuple[bytes, str]:
+    """Shrink very large screenshots (phone screenshots are huge). Falls back to the original."""
+    if Image is None:
+        return content, ext
+    try:
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(content)))
+        if max(im.size) > 2400:
+            im.thumbnail((2400, 2400), Image.LANCZOS)
+        buf = io.BytesIO()
+        if ext == ".png" or im.mode in ("RGBA", "LA", "P"):
+            im.save(buf, "PNG", optimize=True)
+            return buf.getvalue(), ".png"
+        im.convert("RGB").save(buf, "JPEG", quality=90, optimize=True)
+        return buf.getvalue(), ".jpg"
+    except Exception:
+        return content, ext
+
+
+@app.post("/api/plan-pages/{page_id}/images")
+async def api_plan_upload_image(page_id: str, file: UploadFile = File(...)):
+    with sqlite3.connect(DB_PATH) as conn:
+        if not conn.execute("SELECT 1 FROM plan_pages WHERE id = ?", (page_id,)).fetchone():
+            raise HTTPException(status_code=404, detail="Page not found")
+    content = await file.read()
+    if len(content) > MAX_UPLOAD:
+        raise HTTPException(status_code=413, detail="Image is larger than 25 MB")
+    ext = Path(file.filename or "shot.png").suffix.lower()
+    if ext not in IMAGE_EXTS:
+        ext = ".png"
+    content, ext = _store_image(content, ext)
+    image_id = uuid.uuid4().hex[:10]
+    filename = f"{image_id}{ext}"
+    target = PLAN_DIR / page_id
+    target.mkdir(parents=True, exist_ok=True)
+    (target / filename).write_bytes(content)
+    now = datetime.now().isoformat(timespec="seconds")
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute(
+            "INSERT INTO plan_images (id, page_id, filename, created_at) VALUES (?, ?, ?, ?)",
+            (image_id, page_id, filename, now),
+        )
+    return {"id": image_id, "url": f"/attachments/plans/{page_id}/{filename}", "bytes": len(content)}
+
+
+@app.delete("/api/plan-images/{image_id}")
+def api_plan_delete_image(image_id: str):
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        row = conn.execute("SELECT page_id, filename FROM plan_images WHERE id = ?", (image_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Image not found")
+        conn.execute("DELETE FROM plan_images WHERE id = ?", (image_id,))
+    (PLAN_DIR / row["page_id"] / row["filename"]).unlink(missing_ok=True)
+    return {"status": "ok", "id": image_id}
+
+
+def _safe_name(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r'[\\/:*?"<>|#^\[\]]', " ", s)).strip()[:80]
+
+
+@app.post("/api/plans/{week_key}/export")
+def api_plan_export(week_key: str):
+    """Write the week's pages as Markdown notes (plus images) into the Obsidian week folder."""
+    year, week = _week_or_400(week_key)
+    cfg = load_config()
+    vault = Path(cfg["obsidian_vault"])
+    if not vault.exists():
+        raise HTTPException(status_code=400, detail=f"Obsidian vault folder not found: {vault}. Check obsidian_vault in config.json")
+    mon = date.fromisocalendar(year, week, 1)
+    sun = mon + timedelta(days=6)
+    folder = (
+        vault / cfg.get("journal_dir", "Trading/Journal") / str(mon.year) / f"Q{(mon.month - 1) // 3 + 1}"
+        / f"W{week:02d} ({mon:%d.%m}-{sun:%d.%m})" / "Plan"
+    )
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            "SELECT * FROM plan_pages WHERE week_key = ? ORDER BY position, created_at", (week_key,)
+        ).fetchall()
+        pages = [_page_out(conn, r) for r in rows]
+    if not pages:
+        raise HTTPException(status_code=404, detail="This week has no plan pages yet")
+
+    assets = folder / "assets"
+    folder.mkdir(parents=True, exist_ok=True)
+    used: set[str] = set()
+    written, skipped, image_count = [], [], 0
+    for n, page in enumerate(pages, start=1):
+        name = _safe_name(page["title"]) or f"Page {n}"
+        while name.lower() in used:
+            name += " 2"
+        used.add(name.lower())
+        target = folder / f"{name}.md"
+        if target.exists() and "source: mt5-journal" not in target.read_text(encoding="utf-8", errors="ignore")[:600]:
+            skipped.append(f"{target.name} already exists and was written by you, so it was kept; the plan was saved as '{name} (app).md'")
+            target = folder / f"{name} (app).md"
+        lines = [
+            "---", "type: plan", f"week: {week_key}", f"page: {page['title']}", "source: mt5-journal",
+            f"updated: {page['updated_at']}", "---", f"# {page['title']}", "",
+        ]
+        slug = re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-").lower() or f"page-{n}"
+        shots = 0
+        for b in page["blocks"]:
+            if b["type"] == "text":
+                if b["text"].strip():
+                    lines += [b["text"].rstrip(), ""]
+            else:
+                src = PLAN_DIR / page["id"] / Path(b["url"]).name
+                if not src.exists():
+                    continue
+                shots += 1
+                image_count += 1
+                assets.mkdir(parents=True, exist_ok=True)
+                dest_name = f"{week_key}_{slug}_{shots:02d}{src.suffix}"
+                shutil.copyfile(src, assets / dest_name)
+                lines += [f"![[{dest_name}]]"]
+                if b.get("caption"):
+                    lines += [f"*{b['caption']}*"]
+                lines += [""]
+        target.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+        written.append(target.name)
+    return {"status": "ok", "folder": str(folder), "pages": len(written), "images": image_count, "files": written, "skipped": skipped}

@@ -133,6 +133,99 @@
   .cal-week .w { color: var(--muted); font-size: 12px; }
   .cal-week .p { font: 500 18px var(--serif); margin-top: 8px; font-variant-numeric: lining-nums; }
 
+  /* ---------- plan ---------- */
+  .plan { display: grid; grid-template-columns: 296px minmax(0, 1fr); height: calc(100vh - 52px); }
+  .plan-side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+  .plan-side-head { padding: 12px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
+  .plan-side-head .row { display: flex; gap: 8px; }
+  .plan-side-head .row .btn { flex: 1; justify-content: center; }
+  .tree { overflow: auto; flex: 1; padding: 6px 0 28px; }
+  .tree-year, .tree-q { display: flex; align-items: center; gap: 6px; width: 100%; padding: 7px 12px; background: none; border: 0; text-align: left; cursor: pointer; color: var(--muted); font-weight: 600; }
+  .tree-q { padding-left: 26px; font-weight: 500; }
+  .tree-year:hover, .tree-q:hover { color: var(--text); }
+  .tree .caret { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .12s; flex: none; }
+  .tree .is-open > .caret { transform: rotate(90deg); }
+  .tree-week { display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; width: 100%; padding: 8px 12px 8px 44px; text-align: left; background: none; border: 0; border-left: 3px solid transparent; cursor: pointer; }
+  .tree-week:hover { background: var(--surface); }
+  .tree-week.active { background: var(--raised); border-left-color: var(--accent); }
+  .tree-week .sub { color: var(--muted); font-size: 12px; }
+  .tree-week .badges { display: flex; gap: 4px; align-items: center; grid-row: span 2; }
+  .pill { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 11px; line-height: 18px; background: var(--raised); color: var(--muted); white-space: nowrap; }
+  .pill.now { background: rgba(var(--accent-rgb), .18); color: var(--accent); }
+  .pill.pages { background: rgba(106, 163, 255, .16); color: #9bbfff; }
+  .plan-main { overflow: auto; padding: 22px 28px 72px; min-width: 0; }
+  .plan-wrap { max-width: 900px; margin: 0 auto; }
+  .plan-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .plan-head h2 { font-size: 26px; margin: 0 auto 0 6px; }
+  .plan-sub { color: var(--muted); margin: 0 0 14px 2px; }
+  .plan-tabs { position: relative; display: flex; gap: 2px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); margin: 10px 0 22px; }
+  .plan-tab { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 12px; color: var(--muted); font-weight: 500; cursor: pointer; margin-bottom: -1px; }
+  .plan-tab:hover { color: var(--text); }
+  .plan-tab[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+  .plan-tab.add { color: var(--accent); }
+  .menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; width: min(380px, 92vw); padding: 14px; display: grid; gap: 10px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
+  .menu h3 { color: var(--muted); font-weight: 500; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips .btn { height: 28px; font-size: 12px; padding: 0 10px; }
+  .menu .row { display: flex; gap: 8px; }
+  .page-title { width: 100%; background: transparent; border: 0; border-radius: 0; padding: 2px 0 8px; font: 500 32px/1.2 var(--serif); min-height: 0; }
+  .page-title:focus { outline: none; box-shadow: 0 1px 0 var(--line); }
+  .blk { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px; }
+  .blk-tools { display: flex; flex-direction: column; gap: 2px; opacity: 0; transition: opacity .12s; padding-top: 4px; }
+  .blk:hover .blk-tools, .blk:focus-within .blk-tools { opacity: 1; }
+  .blk-tools .btn { width: 28px; height: 26px; padding: 0; justify-content: center; }
+  .blk textarea { display: block; width: 100%; min-height: 52px; resize: none; overflow: hidden; border-color: transparent; background: transparent; line-height: 1.65; font-size: 14px; padding: 8px 10px; }
+  .blk textarea:hover { border-color: var(--line-soft); }
+  .blk textarea:focus { border-color: var(--line); background: var(--bg); }
+  .blk figure { margin: 4px 0; }
+  .blk figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); cursor: zoom-in; background: var(--surface); }
+  .blk figcaption input { margin-top: 6px; border-color: transparent; background: transparent; color: var(--muted); font-size: 12px; min-height: 28px; }
+  .blk figcaption input:hover { border-color: var(--line-soft); }
+  .blk figcaption input:focus { border-color: var(--line); background: var(--bg); color: var(--text); }
+  .blk-gap { height: 20px; display: flex; justify-content: center; align-items: center; gap: 8px; margin-left: 40px; opacity: 0; transition: opacity .12s; }
+  .blk-gap:hover, .blk-gap:focus-within { opacity: 1; }
+  .blk-gap .btn { height: 22px; padding: 0 8px; font-size: 11px; }
+  .blk-add { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0 0 40px; color: var(--muted); }
+  .plan-empty { border: 1px dashed var(--line); border-radius: var(--r-lg); padding: 38px 20px; text-align: center; display: grid; gap: 14px; justify-items: center; color: var(--muted); }
+  .plan-empty b { color: var(--text); font: 500 20px var(--serif); }
+  .reading .blk { grid-template-columns: 1fr; }
+  .read-title { font: 500 34px/1.2 var(--serif); margin: 0 0 18px; }
+  .read-text { white-space: pre-wrap; line-height: 1.75; margin: 0 0 18px; font-size: 15px; max-width: 72ch; }
+  .read-fig { margin: 0 0 22px; }
+  .read-fig img { display: block; width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); cursor: zoom-in; }
+  .read-cap { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  @media (hover: none) { .blk-tools { opacity: 1; } .blk-gap { opacity: .85; height: 30px; } }
+  @media (max-width: 1000px) {
+    .plan { grid-template-columns: 1fr; height: auto; }
+    .plan-side { max-height: 260px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .plan-main { padding: 16px 14px 56px; }
+    .blk { grid-template-columns: 30px minmax(0, 1fr); }
+    .blk-gap, .blk-add { margin-left: 36px; }
+  }
+
+  /* ---------- analytics ---------- */
+  .an-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .an-head h2 { font-size: 28px; }
+  .an-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .insights { list-style: none; margin: 0 0 30px; padding: 0; display: grid; gap: 11px; }
+  .insights li { display: grid; grid-template-columns: 10px 1fr; gap: 12px; align-items: start; max-width: 80ch; line-height: 1.5; }
+  .insights .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--faint); }
+  .insights .dot.gain { background: var(--gain); } .insights .dot.loss { background: var(--loss); }
+  .hist { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--line); }
+  .hist i { display: block; flex: 1; min-width: 0; border-radius: 2px 2px 0 0; }
+  .hist-zero { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--muted); opacity: .6; }
+  .hist-axis { position: relative; height: 18px; margin-top: 5px; color: var(--faint); font-size: 11px; }
+  .hist-axis span { position: absolute; white-space: nowrap; }
+  .heat-wrap { overflow-x: auto; }
+  .heat { display: grid; grid-template-columns: 40px repeat(24, minmax(20px, 1fr)); gap: 2px; min-width: 640px; }
+  .heat .hl { color: var(--faint); font-size: 11px; display: flex; align-items: center; justify-content: center; }
+  .heat .hl.row { justify-content: flex-start; }
+  .heat .hc { height: 28px; border-radius: 3px; background: var(--surface); }
+  .legend { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .sess-cfg { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; color: var(--muted); margin-bottom: 10px; }
+  .sess-cfg input { width: 64px; min-height: 28px; padding: 3px 8px; }
+  tr.thin td, tr.thin .pos, tr.thin .neg { color: var(--faint); }
+
   /* ---------- review ---------- */
   .review { display: grid; grid-template-columns: 308px minmax(0, 1fr); height: calc(100vh - 52px); }
   .tlist { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
@@ -236,6 +329,8 @@
   <nav id="nav" aria-label="Sections">
     <button data-view="overview">Overview</button>
     <button data-view="calendar">Calendar</button>
+    <button data-view="plan">Plan</button>
+    <button data-view="analytics">Analytics</button>
     <button data-view="review">Trade review</button>
   </nav>
   <div class="top-right">
@@ -292,6 +387,93 @@
     <p class="muted" style="margin-top:12px">Click a day to review its trades. Click a week to open the weekly review.</p>
   </section>
 
+  <section id="view-plan" class="plan" hidden>
+    <aside class="plan-side" aria-label="Weeks">
+      <div class="plan-side-head">
+        <div class="row"><button class="btn" id="planThis">This week</button><button class="btn" id="planNextBtn">Next week</button></div>
+        <label class="field">Open the week of <input type="date" id="planDate" /></label>
+      </div>
+      <div class="tree" id="planTree"></div>
+    </aside>
+    <div class="plan-main" id="planMain">
+      <div class="plan-wrap">
+        <div class="plan-head">
+          <button class="btn btn-icon" id="planPrev" aria-label="Previous week"></button>
+          <button class="btn btn-icon" id="planNextWk" aria-label="Next week"></button>
+          <h2 id="planTitle"></h2>
+          <div class="seg" id="planMode" role="group" aria-label="View mode"><button data-m="edit">Edit</button><button data-m="read">Read</button></div>
+          <button class="btn" id="planExport" title="Write this week's pages and screenshots into your Obsidian week folder">Save to Obsidian</button>
+        </div>
+        <p class="plan-sub"><span id="planRange"></span> <span class="status" id="planStatus" role="status"></span></p>
+        <div class="plan-tabs" id="planTabs"></div>
+        <div id="planPage"></div>
+        <section class="section" id="planTradesWrap">
+          <header><h2>Trades this week</h2><span class="muted num" id="planTradesSum"></span></header>
+          <table class="grid" id="planTrades"></table>
+        </section>
+      </div>
+    </div>
+    <input type="file" id="planFile" accept="image/*" multiple hidden />
+  </section>
+
+  <section id="view-analytics" class="page" hidden>
+    <div class="an-head">
+      <div>
+        <h2>Analytics</h2>
+        <div class="muted" id="anSub"></div>
+      </div>
+      <div class="an-filters">
+        <div class="seg" id="anRange" role="group" aria-label="Time range"></div>
+        <div class="seg" id="anSide" role="group" aria-label="Side">
+          <button data-v="all">Buy and sell</button><button data-v="buy">Buy</button><button data-v="sell">Sell</button>
+        </div>
+        <select id="anSymbol" aria-label="Symbol"></select>
+      </div>
+    </div>
+
+    <div id="anInsightsWrap"><h2 style="margin-bottom:12px">What stands out</h2><ul class="insights" id="anInsights"></ul></div>
+    <dl class="ledger" id="anLedger"></dl>
+
+    <div class="section cols">
+      <div><header><h2>Result per trade</h2><span class="muted">How many trades ended at each amount</span></header><div id="anHist"></div></div>
+      <div><header><h2>Result in R</h2><span class="muted">R is your stop-loss distance</span></header><div id="anHistR"></div></div>
+    </div>
+
+    <div class="section">
+      <header><h2>When you open trades</h2><span class="muted">Broker server time</span></header>
+      <div id="anHeat"></div>
+    </div>
+
+    <div class="section cols">
+      <div>
+        <header><h2>Sessions</h2></header>
+        <div class="sess-cfg">
+          <label>London starts at <input type="number" id="sessLondon" min="1" max="21" /> :00</label>
+          <label>New York starts at <input type="number" id="sessNy" min="2" max="23" /> :00</label>
+        </div>
+        <div id="anSessions"></div>
+      </div>
+      <div><header><h2>How long you hold</h2></header><div id="anHold"></div></div>
+      <div><header><h2>Trade number of the day</h2></header><div id="anNth"></div></div>
+    </div>
+
+    <div class="section">
+      <header><h2>After a win or a loss</h2><span class="muted">Compared with the trade that closed just before</span></header>
+      <div id="anAfter"></div>
+    </div>
+
+    <div class="section cols">
+      <div><header><h2>By symbol</h2></header><div id="anSymbols"></div></div>
+      <div><header><h2>By side</h2></header><div id="anSides"></div></div>
+      <div><header><h2>How trades ended</h2></header><div id="anExits"></div></div>
+    </div>
+
+    <div class="section">
+      <header><h2>Month by month</h2></header>
+      <div id="anMonths"></div>
+    </div>
+  </section>
+
   <section id="view-review" class="review" hidden>
     <aside class="tlist" aria-label="Trades">
       <div class="tlist-head">
@@ -315,7 +497,10 @@
             <h2 id="rvTitle"></h2>
             <div class="rv-when" id="rvWhen"></div>
           </div>
-          <div class="muted" id="rvNav"></div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-sm" id="rvPlanLink" href="#/plan">Plan for this week</a>
+            <div class="muted" id="rvNav"></div>
+          </div>
         </div>
         <dl class="ledger facts" id="facts"></dl>
 
@@ -380,7 +565,7 @@
     <textarea id="weekNote" style="min-height:130px" placeholder="What went well, what to fix next week?"></textarea></label>
   <div class="status" id="weekSaveStatus" role="status" style="margin:6px 0 16px"></div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-    <h3>Trades this week</h3><button class="btn btn-sm" id="weekOpenBtn">Open in trade review</button>
+    <h3>Trades this week</h3><span style="display:flex;gap:6px"><button class="btn btn-sm" id="weekPlanBtn">Open plan</button><button class="btn btn-sm" id="weekOpenBtn">Open in trade review</button></span>
   </div>
   <table class="grid" id="weekTrades"></table>
 </aside>
@@ -449,6 +634,7 @@ function autosave(fn, ms = 800) {
   return {
     trigger() { pending = true; clearTimeout(timer); timer = setTimeout(run, ms); },
     flush: run,
+    get dirty() { return pending; },
   };
 }
 
@@ -472,6 +658,9 @@ const ICON = {
   redo: '<path d="M15 7l4 4-4 4M19 11h-9a5 5 0 000 10h3"/>',
   refresh: '<path d="M20 11a8 8 0 10-2.3 6M20 4v7h-7"/>',
   left: '<path d="M14 6l-6 6 6 6"/>', right: '<path d="M10 6l6 6-6 6"/>',
+  up: '<path d="M6 14l6-6 6 6"/>', down: '<path d="M6 10l6 6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+  image: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 17l5-4 4 3 3-2 3 3"/>',
+  caret: '<path d="M9 6l6 6-6 6"/>',
 };
 const svg = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
 
@@ -522,7 +711,7 @@ function parseHash() {
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, q] = raw.split('?');
   const [view, arg] = (path || 'overview').split('/');
-  return { view: ['overview', 'calendar', 'review'].includes(view) ? view : 'overview', arg, params: new URLSearchParams(q || '') };
+  return { view: ['overview', 'calendar', 'plan', 'analytics', 'review'].includes(view) ? view : 'overview', arg, params: new URLSearchParams(q || '') };
 }
 function go(path, params) { location.hash = '#/' + path + (params ? '?' + new URLSearchParams(params) : ''); }
 function replaceHash() {
@@ -535,7 +724,12 @@ function replaceHash() {
 async function route() {
   const { view, arg, params } = parseHash();
   if (S.view === 'review' && view !== 'review') await flushAll();
+  if (S.view === 'plan' && view !== 'plan') await planSave.flush();
   S.view = view;
+  if (view === 'plan') {
+    if (arg) P.key = arg;
+    if (params.has('page')) P.pageId = params.get('page');
+  }
   if (view === 'review') {
     const r = S.review;
     if (params.has('day') || params.has('week') || params.has('month') || params.has('q') || arg === undefined) {
@@ -546,11 +740,13 @@ async function route() {
   showView();
 }
 function showView() {
-  for (const v of ['overview', 'calendar', 'review']) $('#view-' + v).hidden = S.view !== v || !!S.fatal;
+  for (const v of ['overview', 'calendar', 'plan', 'analytics', 'review']) $('#view-' + v).hidden = S.view !== v || !!S.fatal;
   $$('#nav button').forEach((b) => { if (b.dataset.view === S.view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (S.fatal) return;
   if (S.view === 'overview') renderOverview();
   else if (S.view === 'calendar') renderCalendar();
+  else if (S.view === 'plan') renderPlan();
+  else if (S.view === 'analytics') renderAnalytics();
   else renderReview();
 }
 
@@ -625,11 +821,11 @@ function groupBy(tr, keyFn) {
    Overview
    ===================================================================== */
 const RANGES = [['all', 'All time'], ['y1', '1 year'], ['m3', '3 months'], ['d30', '30 days']];
-function rangeTrades() {
+function rangeTrades(range = S.range) {
   const all = S.trades;
-  if (S.range === 'all' || !all.length) return all;
+  if (range === 'all' || !all.length) return all;
   const last = utcDate(all[all.length - 1].closed).getTime();
-  const days = { y1: 365, m3: 92, d30: 30 }[S.range];
+  const days = { y1: 365, m3: 92, d30: 30 }[range];
   const cut = new Date(last - days * 864e5).toISOString().slice(0, 10);
   return all.filter((t) => t.closed.slice(0, 10) > cut);
 }
@@ -850,6 +1046,526 @@ async function closeWeek() {
   await weekSave.flush();
   $('#scrim').hidden = true;
   const d = $('#weekDrawer'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true');
+}
+
+/* =====================================================================
+   Plan: every week has pages, and a page is text and screenshots in any order
+   ===================================================================== */
+const P = { weeks: [], key: null, pages: [], pageId: null, mode: 'edit', open: null, menu: false, dirtyPage: null, pendingAt: null };
+let planToken = 0;
+
+function isoWeekOf(d) {
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7) + 3);
+  const year = t.getUTCFullYear(), jan4 = new Date(Date.UTC(year, 0, 4));
+  return { year, week: 1 + Math.round(((t - jan4) / 864e5 - 3 + ((jan4.getUTCDay() + 6) % 7)) / 7) };
+}
+const keyOfDate = (d) => { const { year, week } = isoWeekOf(d); return `${year}-W${String(week).padStart(2, '0')}`; };
+const todayKey = () => { const n = new Date(); return keyOfDate(new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()))); };
+function weekRange(key) { const [y, w] = key.split('-W').map(Number); const mon = isoWeekStart(y, w); return { mon, sun: new Date(mon.getTime() + 6 * 864e5) }; }
+const shiftWeek = (key, n) => keyOfDate(new Date(weekRange(key).mon.getTime() + n * 7 * 864e5));
+function weekLabel(key) {
+  const { mon, sun } = weekRange(key), f = (d, o) => d.toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+  const sameMonth = mon.getUTCMonth() === sun.getUTCMonth();
+  return {
+    title: `Week ${Number(key.split('-W')[1])}`,
+    range: `${f(mon, sameMonth ? { day: 'numeric' } : { day: 'numeric', month: 'short' })} to ${f(sun, { day: 'numeric', month: 'short', year: 'numeric' })}`,
+  };
+}
+const curPage = () => P.pages.find((p) => p.id === P.pageId) || null;
+const newTextBlock = () => ({ id: uid(), type: 'text', text: '' });
+
+function quickPages(key) {
+  const { mon } = weekRange(key), out = ['Week plan'];
+  for (let i = 0; i < 5; i++) {
+    const d = new Date(mon.getTime() + i * 864e5);
+    out.push(`${WEEKDAYS[i]} ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`);
+  }
+  return [...out, 'Asia session', 'London session', 'New York session', 'Week review'];
+}
+
+const planSave = autosave(async () => {
+  const p = P.dirtyPage; if (!p) return;
+  setStatus($('#planStatus'), 'Saving…');
+  try {
+    const out = await api(`/api/plan-pages/${p.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: p.title, blocks: p.blocks.map((b) => (b.type === 'text' ? { id: b.id, type: 'text', text: b.text } : { id: b.id, type: 'image', image_id: b.image_id, caption: b.caption || '' })) }) }, true);
+    p.updated_at = out.updated_at;
+    setStatus($('#planStatus'), 'Saved', 'ok');
+  } catch { setStatus($('#planStatus'), 'Could not save. Your text is still on screen.', 'err'); }
+}, 800);
+function planDirty() { P.dirtyPage = curPage(); setStatus($('#planStatus'), 'Unsaved changes'); planSave.trigger(); }
+
+async function refreshPlanWeeks() {
+  try { P.weeks = (await api('/api/plans', {}, true)).weeks; } catch { P.weeks = []; }
+}
+function syncWeekEntry() {
+  const e = P.weeks.find((w) => w.week_key === P.key), pages = P.pages.map((p) => ({ id: p.id, title: p.title }));
+  if (e) e.pages = pages; else if (pages.length) P.weeks.push({ week_key: P.key, pages });
+  P.weeks = P.weeks.filter((w) => w.pages.length);
+}
+
+async function renderPlan() {
+  if (!P.key) P.key = todayKey();
+  if (!P.weeks.length) await refreshPlanWeeks();
+  await loadWeek(P.key);
+}
+async function loadWeek(key) {
+  await planSave.flush();
+  const token = ++planToken;
+  let data;
+  try { data = await api('/api/plans/' + encodeURIComponent(key)); } catch { return; }
+  if (token !== planToken) return;
+  P.key = key; P.pages = data.pages; P.menu = false;
+  if (!P.pages.some((p) => p.id === P.pageId)) P.pageId = P.pages[0] ? P.pages[0].id : null;
+  syncWeekEntry();
+  drawPlan();
+}
+
+function drawPlan() {
+  const wl = weekLabel(P.key), cur = todayKey();
+  $('#planTitle').textContent = wl.title;
+  $('#planRange').textContent = wl.range + (P.key === cur ? ', this week.' : P.key === shiftWeek(cur, 1) ? ', next week.' : '.');
+  $$('#planMode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === P.mode)));
+  $('#planExport').disabled = !P.pages.length;
+  history.replaceState(null, '', '#/plan/' + P.key + (P.pageId ? '?page=' + P.pageId : ''));
+  drawPlanTabs(); drawPage(); drawPlanTrades(); drawPlanTree();
+}
+
+function drawPlanTabs() {
+  const chips = quickPages(P.key).map((n) => `<button class="btn" data-newpage="${esc(n)}">${esc(n)}</button>`).join('');
+  $('#planTabs').innerHTML = P.pages.map((p) => `<button class="plan-tab" data-page="${p.id}" ${p.id === P.pageId ? 'aria-current="page"' : ''}>${esc(p.title || 'Untitled')}</button>`).join('')
+    + `<button class="plan-tab add" id="newPageBtn" aria-expanded="${P.menu}">+ New page</button>`
+    + `<div class="menu" id="newPageMenu" ${P.menu ? '' : 'hidden'}><h3>Start a page for this week</h3><div class="chips">${chips}</div><div class="row"><input type="text" id="newPageName" placeholder="Or type your own name" /><button class="btn btn-primary" id="newPageGo">Create</button></div></div>`;
+}
+
+function blockHtml(b, i, n) {
+  const tools = `<div class="blk-tools"><button class="btn btn-ghost" data-act="up" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>${svg('up')}</button><button class="btn btn-ghost" data-act="down" aria-label="Move down" ${i === n - 1 ? 'disabled' : ''}>${svg('down')}</button><button class="btn btn-ghost" data-act="del" aria-label="Delete this block">${svg('trash')}</button></div>`;
+  const body = b.type === 'text'
+    ? `<textarea data-text="${b.id}" rows="2" placeholder="Write your analysis, levels and scenarios…" aria-label="Text"></textarea>`
+    : `<figure><img src="${esc(b.url)}" alt="Screenshot" loading="lazy" /><figcaption><input type="text" data-cap="${b.id}" value="${esc(b.caption || '')}" placeholder="Add a caption (optional)" aria-label="Caption" /></figcaption></figure>`;
+  return `<div class="blk" data-id="${b.id}">${tools}<div class="blk-body">${body}</div></div>`;
+}
+const gapHtml = (at) => `<div class="blk-gap"><button class="btn btn-sm" data-add="text" data-at="${at}">${svg('plus')} Text</button><button class="btn btn-sm" data-add="image" data-at="${at}">${svg('image')} Screenshot</button></div>`;
+const autosize = (ta) => { ta.style.height = 'auto'; ta.style.height = Math.max(52, ta.scrollHeight + 2) + 'px'; };
+
+function drawPage() {
+  const host = $('#planPage'), page = curPage();
+  host.classList.toggle('reading', P.mode === 'read');
+  if (!page) {
+    host.innerHTML = `<div class="plan-empty"><b>No pages for this week yet</b><span>A page holds your analysis: text and screenshots in any order.</span><button class="btn btn-primary" data-newpage="Week plan">Start the week plan</button><div class="chips">${quickPages(P.key).slice(1).map((n) => `<button class="btn" data-newpage="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`;
+    return;
+  }
+  if (P.mode === 'read') {
+    const parts = page.blocks.filter((b) => b.type === 'image' || (b.text || '').trim()).map((b) => b.type === 'text' ? `<p class="read-text">${esc(b.text)}</p>` : `<figure class="read-fig"><img src="${esc(b.url)}" alt="${esc(b.caption || 'Screenshot')}" loading="lazy" />${b.caption ? `<figcaption class="read-cap">${esc(b.caption)}</figcaption>` : ''}</figure>`);
+    host.innerHTML = `<h2 class="read-title">${esc(page.title)}</h2>` + (parts.join('') || '<div class="empty">This page is empty. Switch to Edit to write something.</div>');
+    return;
+  }
+  const n = page.blocks.length;
+  host.innerHTML = `<input class="page-title" id="pageTitle" type="text" value="${esc(page.title)}" aria-label="Page title" />` + gapHtml(0)
+    + page.blocks.map((b, i) => blockHtml(b, i, n) + gapHtml(i + 1)).join('')
+    + `<div class="blk-add"><button class="btn" data-add="text" data-at="${n}">${svg('plus')} Add text</button><button class="btn" data-add="image" data-at="${n}">${svg('image')} Add screenshot</button><span>or paste a screenshot with Cmd + V, or drop images here</span><span style="margin-left:auto"><button class="btn btn-sm btn-ghost" data-delpage="1">Delete this page</button></span></div>`;
+  page.blocks.forEach((b) => { if (b.type === 'text') { const ta = host.querySelector(`[data-text="${b.id}"]`); if (ta) { ta.value = b.text || ''; autosize(ta); } } });
+}
+
+function drawPlanTrades() {
+  const tr = S.trades.filter((t) => t.week_key === P.key).sort((a, b) => (a.closed < b.closed ? -1 : 1));
+  const net = tr.reduce((a, t) => a + t.pnl_rub, 0), wins = tr.filter((t) => t.pnl_rub > 0.005).length;
+  $('#planTradesSum').innerHTML = tr.length ? `${tr.length} trades, ${wins} wins, <span class="${cls(net)}">${fmtRub(net)}</span>` : '';
+  $('#planTrades').innerHTML = tr.length
+    ? `<thead><tr><th>Closed</th><th>Symbol</th><th class="r">Result</th><th class="r">% of day-start balance</th></tr></thead><tbody>${tr.map((t) => `<tr data-pid="${t.pid}"><td>${fmtDate(t.closed, { weekday: 'short', day: 'numeric', month: 'short' })}, ${t.closed.slice(11, 16)}</td><td>${esc(t.symbol)} <span class="side ${t.direction}">${t.direction}</span></td><td class="r num ${cls(t.pnl_rub)}">${fmtRub(t.pnl_rub)}</td><td class="r num ${cls(t.pnl_pct)}">${fmtPct(t.pnl_pct)}</td></tr>`).join('')}</tbody>`
+    : '<tbody><tr><td class="muted" style="cursor:default">No trades closed in this week yet. They will show up here after the next export.</td></tr></tbody>';
+}
+
+function drawPlanTree() {
+  const cur = todayKey(), keys = new Set([cur, shiftWeek(cur, 1), P.key]);
+  P.weeks.forEach((w) => keys.add(w.week_key));
+  const tradeCount = new Map();
+  S.trades.forEach((t) => { if (t.week_key) { keys.add(t.week_key); tradeCount.set(t.week_key, (tradeCount.get(t.week_key) || 0) + 1); } });
+  const pageCount = new Map(P.weeks.map((w) => [w.week_key, w.pages.length]));
+  const years = new Map();
+  [...keys].sort().reverse().forEach((k) => {
+    const { mon } = weekRange(k), y = mon.getUTCFullYear(), q = Math.floor(mon.getUTCMonth() / 3) + 1;
+    if (!years.has(y)) years.set(y, new Map());
+    if (!years.get(y).has(q)) years.get(y).set(q, []);
+    years.get(y).get(q).push(k);
+  });
+  if (!P.open) { const { mon } = weekRange(P.key); P.open = new Set([`y${mon.getUTCFullYear()}`, `q${mon.getUTCFullYear()}-${Math.floor(mon.getUTCMonth() / 3) + 1}`]); }
+  let html = '';
+  for (const [y, qs] of years) {
+    const yo = P.open.has('y' + y);
+    html += `<button class="tree-year ${yo ? 'is-open' : ''}" data-toggle="y${y}"><svg class="caret" viewBox="0 0 24 24">${ICON.caret}</svg>${y}</button>`;
+    if (!yo) continue;
+    for (const [q, ws] of qs) {
+      const qo = P.open.has(`q${y}-${q}`);
+      html += `<button class="tree-q ${qo ? 'is-open' : ''}" data-toggle="q${y}-${q}"><svg class="caret" viewBox="0 0 24 24">${ICON.caret}</svg>Q${q}</button>`;
+      if (!qo) continue;
+      for (const k of ws) {
+        const wl = weekLabel(k), np = pageCount.get(k) || 0, nt = tradeCount.get(k) || 0;
+        html += `<button class="tree-week ${k === P.key ? 'active' : ''}" data-key="${k}"><span><b>${wl.title}</b> ${k === cur ? '<span class="pill now">this week</span>' : ''}</span><span class="badges">${np ? `<span class="pill pages">${np} page${np === 1 ? '' : 's'}</span>` : ''}${nt ? `<span class="pill">${nt} trade${nt === 1 ? '' : 's'}</span>` : ''}</span><span class="sub">${esc(wl.range)}</span></button>`;
+      }
+    }
+  }
+  $('#planTree').innerHTML = html;
+}
+
+/* ----- page and block actions ----- */
+async function createPage(title) {
+  let page;
+  try { page = await post(`/api/plans/${encodeURIComponent(P.key)}/pages`, { title }); } catch { return; }
+  P.pages.push(page); P.pageId = page.id; P.menu = false; P.mode = 'edit';
+  syncWeekEntry(); drawPlan();
+  const ta = $('#planPage textarea'); if (ta) ta.focus();
+}
+function insertBlock(at, block) {
+  const p = curPage(); if (!p) return;
+  p.blocks.splice(clamp(at, 0, p.blocks.length), 0, block);
+  drawPage(); planDirty();
+}
+async function removeBlock(id) {
+  const p = curPage(), i = p.blocks.findIndex((b) => b.id === id); if (i < 0) return;
+  const b = p.blocks[i];
+  if (b.type === 'image' && !confirm('Delete this screenshot?')) return;
+  if (b.type === 'text' && b.text.trim() && !confirm('Delete this text block?')) return;
+  p.blocks.splice(i, 1);
+  if (!p.blocks.length) p.blocks.push(newTextBlock());
+  drawPage(); planDirty();
+  if (b.type === 'image') api('/api/plan-images/' + b.image_id, { method: 'DELETE' }, true).catch(() => {});
+}
+function moveBlock(id, d) {
+  const p = curPage(), i = p.blocks.findIndex((b) => b.id === id), j = i + d;
+  if (i < 0 || j < 0 || j >= p.blocks.length) return;
+  [p.blocks[i], p.blocks[j]] = [p.blocks[j], p.blocks[i]];
+  drawPage(); planDirty();
+}
+async function deletePage() {
+  const p = curPage(); if (!p || !confirm(`Delete the page "${p.title}" and its screenshots?`)) return;
+  await planSave.flush();
+  try { await api('/api/plan-pages/' + p.id, { method: 'DELETE' }); } catch { return; }
+  const i = P.pages.findIndex((x) => x.id === p.id);
+  P.pages.splice(i, 1); P.dirtyPage = null;
+  P.pageId = P.pages.length ? P.pages[Math.min(i, P.pages.length - 1)].id : null;
+  syncWeekEntry(); drawPlan(); toast('Page deleted', 'ok', 2000);
+}
+
+async function shrinkImage(file) {
+  try {
+    if (!/^image\/(png|jpeg)$/.test(file.type) || file.size < 1.6e6 || !window.createImageBitmap) return file;
+    const bmp = await createImageBitmap(file), k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.9));
+    return blob && blob.size < file.size ? new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file;
+  } catch { return file; }
+}
+async function addImages(files, at) {
+  const page = curPage();
+  const list = [...files].filter((f) => f && f.type.startsWith('image/'));
+  if (!page) return;
+  if (!list.length) { toast('That file is not an image', 'error'); return; }
+  setStatus($('#planStatus'), `Uploading ${list.length} screenshot${list.length === 1 ? '' : 's'}…`);
+  let idx = at == null ? page.blocks.length : at;
+  for (const f of list) {
+    try {
+      const blob = await shrinkImage(f), fd = new FormData();
+      fd.append('file', blob, f.name || 'screenshot.png');
+      const img = await api(`/api/plan-pages/${page.id}/images`, { method: 'POST', body: fd });
+      page.blocks.splice(clamp(idx++, 0, page.blocks.length), 0, { id: uid(), type: 'image', image_id: img.id, url: img.url, caption: '' });
+      if (curPage() === page) drawPage();
+      P.dirtyPage = page; planSave.trigger();
+    } catch { /* toast already shown */ }
+  }
+  setStatus($('#planStatus'), 'Unsaved changes');
+}
+const indexAfter = (el) => {
+  const page = curPage(), blk = el && el.closest ? el.closest('.blk') : null;
+  return blk ? page.blocks.findIndex((b) => b.id === blk.dataset.id) + 1 : page.blocks.length;
+};
+
+function bindPlan() {
+  $('#planPrev').innerHTML = svg('left'); $('#planNextWk').innerHTML = svg('right');
+  $('#planThis').onclick = () => go('plan/' + todayKey());
+  $('#planNextBtn').onclick = () => go('plan/' + shiftWeek(todayKey(), 1));
+  $('#planPrev').onclick = () => go('plan/' + shiftWeek(P.key, -1));
+  $('#planNextWk').onclick = () => go('plan/' + shiftWeek(P.key, 1));
+  $('#planDate').onchange = (e) => { if (e.target.value) go('plan/' + keyOfDate(new Date(e.target.value + 'T00:00:00Z'))); };
+  $('#planTree').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-toggle]'), w = e.target.closest('[data-key]');
+    if (t) { P.open.has(t.dataset.toggle) ? P.open.delete(t.dataset.toggle) : P.open.add(t.dataset.toggle); drawPlanTree(); }
+    else if (w) go('plan/' + w.dataset.key);
+  });
+  $('#planMode').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { P.mode = b.dataset.m; drawPlan(); } });
+  $('#planTrades').addEventListener('click', (e) => { const r = e.target.closest('tr[data-pid]'); if (r) go('review/' + r.dataset.pid); });
+  $('#planExport').onclick = async () => {
+    await planSave.flush();
+    try {
+      const out = await api(`/api/plans/${encodeURIComponent(P.key)}/export`, { method: 'POST' });
+      toast(`Saved ${out.pages} page${out.pages === 1 ? '' : 's'} and ${out.images} screenshot${out.images === 1 ? '' : 's'} to ${out.folder}`, 'ok', 7000);
+      (out.skipped || []).forEach((m) => toast(m, 'info', 9000));
+    } catch { /* toast shown */ }
+  };
+
+  $('#planTabs').addEventListener('click', async (e) => {
+    const tab = e.target.closest('[data-page]'), add = e.target.closest('#newPageBtn'), chip = e.target.closest('[data-newpage]'), go_ = e.target.closest('#newPageGo');
+    if (tab) { await planSave.flush(); P.pageId = tab.dataset.page; P.menu = false; drawPlan(); }
+    else if (add) { P.menu = !P.menu; drawPlanTabs(); if (P.menu) $('#newPageName').focus(); }
+    else if (chip) createPage(chip.dataset.newpage);
+    else if (go_) { const v = $('#newPageName').value.trim(); if (v) createPage(v); else $('#newPageName').focus(); }
+  });
+  $('#planTabs').addEventListener('keydown', (e) => { if (e.target.id === 'newPageName' && e.key === 'Enter') { e.preventDefault(); $('#newPageGo').click(); } });
+  document.addEventListener('click', (e) => { if (P.menu && S.view === 'plan' && !e.composedPath().includes($('#planTabs'))) { P.menu = false; drawPlanTabs(); } });
+
+  const page = $('#planPage');
+  page.addEventListener('click', (e) => {
+    const add = e.target.closest('[data-add]'), act = e.target.closest('[data-act]'), np = e.target.closest('[data-newpage]');
+    if (np) { createPage(np.dataset.newpage); return; }
+    if (e.target.closest('[data-delpage]')) { deletePage(); return; }
+    if (e.target.tagName === 'IMG') { openLightbox(e.target.src); return; }
+    if (add) {
+      const at = Number(add.dataset.at);
+      if (add.dataset.add === 'text') { const b = newTextBlock(); insertBlock(at, b); const ta = page.querySelector(`[data-text="${b.id}"]`); if (ta) ta.focus(); }
+      else { P.pendingAt = at; $('#planFile').click(); }
+    } else if (act) {
+      const id = act.closest('.blk').dataset.id;
+      if (act.dataset.act === 'del') removeBlock(id); else moveBlock(id, act.dataset.act === 'up' ? -1 : 1);
+    }
+  });
+  page.addEventListener('input', (e) => {
+    const p = curPage(); if (!p) return;
+    if (e.target.dataset.text) { const b = p.blocks.find((x) => x.id === e.target.dataset.text); if (b) { b.text = e.target.value; autosize(e.target); planDirty(); } }
+    else if (e.target.dataset.cap) { const b = p.blocks.find((x) => x.id === e.target.dataset.cap); if (b) { b.caption = e.target.value; planDirty(); } }
+    else if (e.target.id === 'pageTitle') { p.title = e.target.value; const tab = $(`#planTabs [data-page="${p.id}"]`); if (tab) tab.textContent = p.title || 'Untitled'; syncWeekEntry(); planDirty(); }
+  });
+  $('#planFile').onchange = (e) => { const at = P.pendingAt; P.pendingAt = null; addImages(e.target.files, at); e.target.value = ''; };
+  page.addEventListener('dragover', (e) => { if (P.mode === 'edit' && e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+  page.addEventListener('drop', (e) => {
+    if (P.mode !== 'edit' || !curPage()) return;
+    const files = [...(e.dataTransfer?.files || [])].filter((f) => f.type.startsWith('image/'));
+    if (files.length) { e.preventDefault(); addImages(files, indexAfter(e.target)); }
+  });
+  document.addEventListener('paste', (e) => {
+    if (S.view !== 'plan' || !curPage() || P.mode === 'read') return;
+    const files = [...(e.clipboardData?.items || [])].filter((i) => i.type.startsWith('image/')).map((i) => i.getAsFile()).filter(Boolean);
+    if (!files.length) return;
+    e.preventDefault();
+    addImages(files, indexAfter(document.activeElement));
+  });
+  window.addEventListener('beforeunload', (e) => { if (planSave.dirty) { e.preventDefault(); e.returnValue = ''; } });
+}
+
+/* =====================================================================
+   Analytics
+   ===================================================================== */
+const AN = { range: 'all', side: 'all', symbol: 'all' };
+const MIN_N = 5;
+let SESSIONS = (() => {
+  try { const v = JSON.parse(localStorage.getItem('mt5j.sessions') || 'null'); if (v && v.london >= 1 && v.ny > v.london && v.ny <= 23) return v; } catch { /* use defaults */ }
+  return { london: 10, ny: 16 };
+})();
+const saveSessions = () => { try { localStorage.setItem('mt5j.sessions', JSON.stringify(SESSIONS)); } catch { /* ignore */ } };
+const fmtPf = (v) => (v == null ? '—' : !Number.isFinite(v) ? 'no losses' : v.toFixed(2));
+const sessionOf = (h) => (h < SESSIONS.london ? 'Asia' : h < SESSIONS.ny ? 'London' : 'New York');
+
+let enrichedFor = null;
+function enrichAll() {
+  if (enrichedFor === S.trades) return;
+  enrichedFor = S.trades;
+  const all = [...S.trades].sort((a, b) => a.opened_ts - b.opened_ts);
+  const perDay = new Map();
+  for (const t of all) {
+    t._hour = Number(t.opened.slice(11, 13));
+    t._wd = (utcDate(t.opened).getUTCDay() + 6) % 7;
+    const dir = t.direction === 'buy' ? 1 : -1;
+    t._R = t.sl > 0 && t.entry !== t.sl ? (dir * (t.exit - t.entry)) / Math.abs(t.entry - t.sl) : null;
+    t._rr = t.sl > 0 && t.tp > 0 && t.entry !== t.sl ? Math.abs(t.tp - t.entry) / Math.abs(t.entry - t.sl) : null;
+    const d = t.opened.slice(0, 10), k = (perDay.get(d) || 0) + 1;
+    perDay.set(d, k); t._nth = k;
+  }
+  for (const t of all) {
+    let prev = null;
+    for (const o of all) if (o !== t && o.closed_ts <= t.opened_ts && (!prev || o.closed_ts > prev.closed_ts)) prev = o;
+    t._prev = prev ? prev.result : null;
+    t._gap = prev ? (t.opened_ts - prev.closed_ts) / 60 : null;
+  }
+}
+function anTrades() {
+  let tr = rangeTrades(AN.range);
+  if (AN.side !== 'all') tr = tr.filter((t) => t.direction === AN.side);
+  if (AN.symbol !== 'all') tr = tr.filter((t) => t.symbol === AN.symbol);
+  return tr;
+}
+function gstats(trs) {
+  let w = 0, gw = 0, gl = 0, net = 0;
+  for (const t of trs) { net += t.pnl_rub; if (t.pnl_rub > 0.005) { w++; gw += t.pnl_rub; } else if (t.pnl_rub < -0.005) gl -= t.pnl_rub; }
+  const n = trs.length;
+  return { n, wins: w, winRate: n ? (w / n) * 100 : null, net, avg: n ? net / n : null, pf: gl > 0 ? gw / gl : gw > 0 ? Infinity : null };
+}
+function streaks(tr) {
+  let w = 0, l = 0, mw = 0, ml = 0;
+  for (const t of tr) {
+    if (t.pnl_rub > 0.005) { w++; l = 0; } else if (t.pnl_rub < -0.005) { l++; w = 0; } else { w = 0; l = 0; }
+    mw = Math.max(mw, w); ml = Math.max(ml, l);
+  }
+  return { mw, ml };
+}
+const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+
+const HOLD = [
+  ['Under 5 minutes', (m) => m < 5], ['5 to 30 minutes', (m) => m >= 5 && m < 30], ['30 minutes to 2 hours', (m) => m >= 30 && m < 120],
+  ['2 to 8 hours', (m) => m >= 120 && m < 480], ['8 to 24 hours', (m) => m >= 480 && m < 1440], ['More than a day', (m) => m >= 1440],
+];
+
+function anTable(host, rows, first) {
+  if (!rows.length) { host.innerHTML = '<div class="empty">No data</div>'; return; }
+  host.innerHTML = `<table class="grid"><thead><tr><th>${first}</th><th class="r">Trades</th><th class="r">Win rate</th><th class="r">Result</th><th class="r">Average</th><th class="r">Profit factor</th></tr></thead><tbody>${rows.map((r, i) => {
+    const g = gstats(r.trs);
+    return `<tr class="${g.n < MIN_N ? 'thin' : ''}" data-i="${i}"><td>${esc(r.label)}${r.sub ? `<div class="muted" style="font-size:11px">${esc(r.sub)}</div>` : ''}</td><td class="r num">${g.n}</td><td class="r num">${g.n ? g.winRate.toFixed(0) + THIN + '%' : '—'}</td><td class="r num ${cls(g.net)}">${g.n ? fmtRub(g.net, 0) : '—'}</td><td class="r num ${cls(g.avg)}">${g.n ? fmtRub(g.avg, 0) : '—'}</td><td class="r num">${fmtPf(g.pf)}</td></tr>`;
+  }).join('')}</tbody></table>`;
+  $$('tr[data-i]', host).forEach((tr) => { const r = rows[Number(tr.dataset.i)]; tr.style.cursor = r.go ? 'pointer' : 'default'; if (r.go) tr.addEventListener('click', r.go); });
+}
+
+function histogram(host, bins, opts) {
+  // bins: [{count, center, label}], opts: {zeroAt (0..1 or null), axis: [{at (0..1), text, align}]}
+  const mx = Math.max(1, ...bins.map((b) => b.count));
+  host.innerHTML = `<div class="hist" role="img" aria-label="${esc(opts.aria)}">${opts.zeroAt != null ? `<span class="hist-zero" style="left:${(opts.zeroAt * 100).toFixed(2)}%"></span>` : ''}${bins.map((b) => `<i title="${esc(b.label)}: ${b.count} trade${b.count === 1 ? '' : 's'}" style="height:${(b.count / mx) * 100}%;background:${b.center >= 0 ? 'var(--gain)' : 'var(--loss)'}"></i>`).join('')}</div><div class="hist-axis">${opts.axis.map((a) => `<span style="left:${(a.at * 100).toFixed(2)}%;${a.align === 'left' ? '' : a.align === 'right' ? 'transform:translateX(-100%)' : 'transform:translateX(-50%)'}">${a.text}</span>`).join('')}</div>`;
+}
+
+function renderHistograms(tr) {
+  const vals = tr.map((t) => t.pnl_rub), n = vals.length;
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const nb = clamp(Math.round(Math.sqrt(n) * 2), 6, 24), w = (hi - lo) / nb;
+  const bins = Array.from({ length: nb }, (_, i) => ({ count: 0, center: lo + (i + 0.5) * w, label: `${fmtNum(lo + i * w, 0)} to ${fmtNum(lo + (i + 1) * w, 0)} ₽` }));
+  for (const v of vals) bins[Math.min(nb - 1, Math.floor((v - lo) / w))].count++;
+  const axis = [{ at: 0, text: fmtNum(lo, 0), align: 'left' }, { at: 1, text: fmtNum(hi, 0), align: 'right' }];
+  const zeroAt = lo < 0 && hi > 0 ? -lo / (hi - lo) : null;
+  if (zeroAt != null && zeroAt > 0.1 && zeroAt < 0.9) axis.push({ at: zeroAt, text: '0' });
+  histogram($('#anHist'), bins, { zeroAt, axis, aria: 'Distribution of trade results in rubles' });
+
+  const rs = tr.map((t) => t._R).filter((r) => r != null);
+  if (rs.length < 3) { $('#anHistR').innerHTML = '<div class="empty">Needs at least 3 trades that had a stop loss.</div>'; return; }
+  const rb = Array.from({ length: 16 }, (_, i) => ({ count: 0, center: -4 + (i + 0.5) * 0.5, label: `${(-4 + i * 0.5).toFixed(1)} to ${(-3.5 + i * 0.5).toFixed(1)} R` }));
+  for (const r of rs) rb[clamp(Math.floor((r + 4) / 0.5), 0, 15)].count++;
+  histogram($('#anHistR'), rb, { zeroAt: 0.5, aria: 'Distribution of trade results in R', axis: [{ at: 0, text: '−4 R or worse', align: 'left' }, { at: 0.5, text: '0' }, { at: 1, text: '4 R or better', align: 'right' }] });
+}
+
+function renderHeat(tr) {
+  const m = new Map();
+  let weekend = false;
+  for (const t of tr) {
+    const k = t._wd * 24 + t._hour, c = m.get(k) || { n: 0, pnl: 0 };
+    c.n++; c.pnl += t.pnl_rub; m.set(k, c); if (t._wd >= 5) weekend = true;
+  }
+  const rows = weekend ? 7 : 5, mx = Math.max(1, ...[...m.values()].map((c) => Math.abs(c.pnl)));
+  let html = '<div class="heat-wrap"><div class="heat"><span></span>' + Array.from({ length: 24 }, (_, h) => `<span class="hl">${h % 3 === 0 ? h : ''}</span>`).join('');
+  for (let d = 0; d < rows; d++) {
+    html += `<span class="hl row">${WEEKDAYS[d]}</span>`;
+    for (let h = 0; h < 24; h++) {
+      const c = m.get(d * 24 + h);
+      if (!c) { html += '<span class="hc"></span>'; continue; }
+      const a = (0.16 + 0.6 * Math.min(1, Math.abs(c.pnl) / mx)).toFixed(2);
+      html += `<span class="hc" title="${WEEKDAYS[d]} ${String(h).padStart(2, '0')}:00, ${c.n} trade${c.n === 1 ? '' : 's'}, ${fmtRub(c.pnl, 0)}" style="background:rgba(${c.pnl >= 0 ? 'var(--gain-rgb)' : 'var(--loss-rgb)'},${a})"></span>`;
+    }
+  }
+  $('#anHeat').innerHTML = html + '</div></div><div class="legend">Each square is one weekday and hour when a trade was opened. Green made money, red lost it, and darker means a bigger amount. Hover for details.</div>';
+}
+
+function buildInsights(tr, s) {
+  const out = [], tone = (v) => (v > 0.005 ? 'gain' : v < -0.005 ? 'loss' : 'flat');
+  const hours = groupBy(tr, (t) => t._hour).filter((g) => g.n >= 3);
+  if (hours.length >= 2) {
+    const best = hours.reduce((a, b) => (b.pnl > a.pnl ? b : a)), worst = hours.reduce((a, b) => (b.pnl < a.pnl ? b : a));
+    if (best.key !== worst.key) out.push({ tone: 'flat', text: `Your best opening hour is ${String(best.key).padStart(2, '0')}:00 (${fmtRub(best.pnl, 0)} over ${best.n} trades) and your worst is ${String(worst.key).padStart(2, '0')}:00 (${fmtRub(worst.pnl, 0)} over ${worst.n} trades).` });
+  }
+  const buy = gstats(tr.filter((t) => t.direction === 'buy')), sell = gstats(tr.filter((t) => t.direction === 'sell'));
+  if (buy.n >= MIN_N && sell.n >= MIN_N) out.push({ tone: 'flat', text: `Buys win ${buy.winRate.toFixed(0)}% and result in ${fmtRub(buy.net, 0)} over ${buy.n} trades. Sells win ${sell.winRate.toFixed(0)}% and result in ${fmtRub(sell.net, 0)} over ${sell.n} trades.` });
+  const aL = gstats(tr.filter((t) => t._prev === 'loss')), aW = gstats(tr.filter((t) => t._prev === 'win'));
+  if (aL.n >= MIN_N && aW.n >= MIN_N) out.push({ tone: aL.winRate < aW.winRate ? 'loss' : 'flat', text: `After a losing trade you win ${aL.winRate.toFixed(0)}% of the next ones (${aL.n} trades). After a winning trade you win ${aW.winRate.toFixed(0)}% (${aW.n} trades).` });
+  const quick = gstats(tr.filter((t) => t._prev === 'loss' && t._gap <= 30));
+  if (quick.n >= 3) out.push({ tone: tone(quick.net), text: `${quick.n} trades were opened within 30 minutes of a loss. Together they result in ${fmtRub(quick.net, 0)}, and ${quick.winRate.toFixed(0)}% of them won.` });
+  const first = gstats(tr.filter((t) => t._nth === 1)), late = gstats(tr.filter((t) => t._nth >= 3));
+  if (first.n >= MIN_N && late.n >= MIN_N) out.push({ tone: late.avg < first.avg ? 'loss' : 'flat', text: `Your first trade of the day averages ${fmtRub(first.avg, 0)}. From the third trade of the day on, the average is ${fmtRub(late.avg, 0)} (${late.n} trades).` });
+  const hold = HOLD.map(([label, test]) => ({ label, g: gstats(tr.filter((t) => test(t.duration_min))) })).filter((h) => h.g.n >= MIN_N);
+  if (hold.length >= 2) {
+    const best = hold.reduce((a, b) => (b.g.avg > a.g.avg ? b : a)), worst = hold.reduce((a, b) => (b.g.avg < a.g.avg ? b : a));
+    out.push({ tone: 'flat', text: `Trades held ${best.label.toLowerCase()} average ${fmtRub(best.g.avg, 0)}, your best group. Trades held ${worst.label.toLowerCase()} average ${fmtRub(worst.g.avg, 0)}, your weakest.` });
+  }
+  const rrs = tr.map((t) => t._rr).filter((x) => x != null);
+  if (rrs.length >= MIN_N) {
+    const rr = mean(rrs), need = 100 / (1 + rr);
+    out.push({ tone: s.winRate >= need ? 'gain' : 'loss', text: `You plan about ${rr.toFixed(1)} : 1 reward to risk, so you need to win roughly ${need.toFixed(0)}% of trades to break even. You win ${s.winRate.toFixed(0)}%.` });
+  }
+  if (s.costs < -0.5) out.push({ tone: 'flat', text: `Commission and swap cost ${fmtNum(-s.costs, 0)} ₽${s.grossW > 0 ? `, which is ${((-s.costs / s.grossW) * 100).toFixed(1)}% of your gross profit` : ''}.` });
+  if (tr.length >= 10 && s.grossL > 0) {
+    const w3 = tr.filter((t) => t.pnl_rub < 0).sort((a, b) => a.pnl_rub - b.pnl_rub).slice(0, 3).reduce((a, t) => a - t.pnl_rub, 0);
+    out.push({ tone: 'flat', text: `Your three worst trades make up ${((w3 / s.grossL) * 100).toFixed(0)}% of all your losses.` });
+  }
+  return out.slice(0, 7);
+}
+
+function renderAnalytics() {
+  enrichAll();
+  $('#anRange').innerHTML = RANGES.map(([k, l]) => `<button data-r="${k}" aria-pressed="${AN.range === k}">${l}</button>`).join('');
+  $$('#anSide button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === AN.side)));
+  const syms = [...new Set(S.trades.map((t) => t.symbol))].sort();
+  if (AN.symbol !== 'all' && !syms.includes(AN.symbol)) AN.symbol = 'all';
+  $('#anSymbol').innerHTML = '<option value="all">All symbols</option>' + syms.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  $('#anSymbol').value = AN.symbol;
+  $('#sessLondon').value = SESSIONS.london; $('#sessNy').value = SESSIONS.ny;
+
+  const tr = anTrades();
+  const hosts = ['anLedger', 'anHist', 'anHistR', 'anHeat', 'anSessions', 'anHold', 'anNth', 'anAfter', 'anSymbols', 'anSides', 'anExits', 'anMonths'];
+  if (!tr.length) {
+    hosts.forEach((h) => { $('#' + h).innerHTML = ''; });
+    $('#anInsights').innerHTML = '<li><i class="dot"></i><span>No trades match these filters.</span></li>';
+    $('#anSub').textContent = '';
+    return;
+  }
+  const s = computeStats(tr), st = streaks(tr);
+  $('#anSub').textContent = `${tr.length} trades in view. Rows with fewer than ${MIN_N} trades are greyed out because they say little.`;
+
+  const ins = buildInsights(tr, s);
+  $('#anInsights').innerHTML = ins.length
+    ? ins.map((i) => `<li><i class="dot ${i.tone}"></i><span>${esc(i.text)}</span></li>`).join('')
+    : `<li><i class="dot"></i><span>Patterns show up once a group has ${MIN_N} or more trades. Keep logging and this list will fill in.</span></li>`;
+
+  const rs = tr.map((t) => t._R).filter((r) => r != null), rrs = tr.map((t) => t._rr).filter((r) => r != null);
+  const worstDay = groupBy(tr, (t) => t.day).sort((a, b) => a.pnl - b.pnl)[0];
+  const avgR = mean(rs), avgRR = mean(rrs);
+  const items = [
+    ['Trades', s.n, ''],
+    ['Win rate', `${s.winRate.toFixed(1)}${THIN}%`, `${s.wins} of ${s.n}`],
+    ['Profit factor', s.pf == null ? '—' : s.pf.toFixed(2), ''],
+    ['Average trade', fmtRub(s.expect), ''],
+    ['Average win', fmtRub(s.avgWin), ''],
+    ['Average loss', fmtRub(-s.avgLoss), ''],
+    ['Average result in R', avgR == null ? '—' : (avgR > 0 ? '+' : avgR < 0 ? '−' : '') + Math.abs(avgR).toFixed(2) + ' R', rs.length ? `${rs.length} trades` : ''],
+    ['Planned reward to risk', avgRR == null ? '—' : avgRR.toFixed(2) + ' : 1', avgRR == null ? '' : `win ${(100 / (1 + avgRR)).toFixed(0)}% to break even`],
+    ['Longest winning streak', `${st.mw}`, 'trades'],
+    ['Longest losing streak', `${st.ml}`, 'trades'],
+    ['Max drawdown', fmtRub(s.maxDd, 0), ''],
+    ['Worst day', worstDay ? fmtRub(worstDay.pnl, 0) : '—', worstDay ? fmtDate(worstDay.key, { day: 'numeric', month: 'short' }) : ''],
+  ];
+  $('#anLedger').innerHTML = items.map(([l, v, sub]) => `<div><dt>${l}</dt><dd class="num">${v}${sub ? `<small>${sub}</small>` : ''}</dd></div>`).join('');
+
+  renderHistograms(tr);
+  renderHeat(tr);
+
+  anTable($('#anSessions'), ['Asia', 'London', 'New York'].map((n) => ({ label: n, sub: n === 'Asia' ? `before ${SESSIONS.london}:00` : n === 'London' ? `${SESSIONS.london}:00 to ${SESSIONS.ny}:00` : `from ${SESSIONS.ny}:00`, trs: tr.filter((t) => sessionOf(t._hour) === n) })), 'Opened in');
+  anTable($('#anHold'), HOLD.map(([label, test]) => ({ label, trs: tr.filter((t) => test(t.duration_min)) })).filter((r) => r.trs.length), 'Held for');
+  anTable($('#anNth'), [['1st trade', (n) => n === 1], ['2nd trade', (n) => n === 2], ['3rd trade', (n) => n === 3], ['4th trade or later', (n) => n >= 4]].map(([label, test]) => ({ label, trs: tr.filter((t) => test(t._nth)) })).filter((r) => r.trs.length), 'Trade of the day');
+  anTable($('#anAfter'), [
+    { label: 'Right after a win', trs: tr.filter((t) => t._prev === 'win') },
+    { label: 'Right after a loss', trs: tr.filter((t) => t._prev === 'loss') },
+    { label: 'Within 30 minutes of a loss', sub: 'Quick re-entries', trs: tr.filter((t) => t._prev === 'loss' && t._gap <= 30) },
+    { label: 'No earlier trade to compare', trs: tr.filter((t) => t._prev == null) },
+  ].filter((r) => r.trs.length), 'This trade was opened');
+  anTable($('#anSymbols'), groupBy(tr, (t) => t.symbol).sort((a, b) => b.pnl - a.pnl).map((g) => ({ label: g.key, trs: tr.filter((t) => t.symbol === g.key), go: () => go('review', { q: g.key }) })), 'Symbol');
+  anTable($('#anSides'), ['buy', 'sell'].map((d) => ({ label: d === 'buy' ? 'Buy' : 'Sell', trs: tr.filter((t) => t.direction === d) })).filter((r) => r.trs.length), 'Side');
+  anTable($('#anExits'), groupBy(tr, (t) => t.exit_reason).sort((a, b) => b.pnl - a.pnl).map((g) => ({ label: g.key, trs: tr.filter((t) => t.exit_reason === g.key) })), 'Ended by');
+
+  const months = groupBy(tr, (t) => t.closed.slice(0, 7)).sort((a, b) => (a.key < b.key ? 1 : -1));
+  $('#anMonths').innerHTML = `<table class="grid"><thead><tr><th>Month</th><th class="r">Trades</th><th class="r">Win rate</th><th class="r">Result</th><th class="r">Of start balance</th></tr></thead><tbody>${months.map((g) => `<tr style="cursor:pointer" data-m="${g.key}"><td>${monthLabel(g.key)}</td><td class="r num">${g.n}</td><td class="r num">${((g.wins / g.n) * 100).toFixed(0)}${THIN}%</td><td class="r num ${cls(g.pnl)}">${fmtRub(g.pnl, 0)}</td><td class="r num ${cls(g.pnl)}">${g.base > 0 ? fmtPct((g.pnl / g.base) * 100) : '—'}</td></tr>`).join('')}</tbody></table>`;
+  $$('#anMonths tr[data-m]').forEach((r) => r.addEventListener('click', () => { S.month = r.dataset.m; go('calendar'); }));
 }
 
 /* =====================================================================
@@ -1414,6 +2130,7 @@ async function openTrade(pid, fromRender = false) {
     ? `${fmtDate(t.closed)}, ${t.opened.slice(11, 16)} to ${t.closed.slice(11, 16)} broker time, ticket ${t.pid}`
     : `${fmtDate(t.opened)} ${t.opened.slice(11, 16)} to ${fmtDate(t.closed)} ${t.closed.slice(11, 16)} broker time, ticket ${t.pid}`;
   const list = filteredTrades(), idx = list.findIndex((x) => x.pid === pid);
+  $('#rvPlanLink').href = t.week_key ? '#/plan/' + t.week_key : '#/plan';
   $('#rvNav').textContent = idx >= 0 ? `${idx + 1} of ${list.length}, use the up and down arrow keys to move` : '';
   const dir = t.direction === 'buy' ? 1 : -1;
   const R = t.sl > 0 && t.entry !== t.sl ? (dir * (t.exit - t.entry)) / Math.abs(t.entry - t.sl) : null;
@@ -1656,9 +2373,20 @@ function bind() {
   const step = (d) => { const m = S.overview.months, i = m.indexOf(S.month) + d; if (m[i]) { S.month = m[i]; renderCalendar(); } };
   $('#prevMonth').onclick = () => step(-1); $('#nextMonth').onclick = () => step(1);
 
+  $('#anRange').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { AN.range = b.dataset.r; renderAnalytics(); } });
+  $('#anSide').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { AN.side = b.dataset.v; renderAnalytics(); } });
+  $('#anSymbol').onchange = (e) => { AN.symbol = e.target.value; renderAnalytics(); };
+  const sess = () => {
+    const l = parseInt($('#sessLondon').value, 10), n = parseInt($('#sessNy').value, 10);
+    if (l >= 1 && n > l && n <= 23) { SESSIONS = { london: l, ny: n }; saveSessions(); }
+    renderAnalytics();
+  };
+  $('#sessLondon').onchange = sess; $('#sessNy').onchange = sess;
+
   $('#weekNote').addEventListener('input', () => { setStatus($('#weekSaveStatus'), 'Typing…'); weekSave.trigger(); });
   $('#closeDrawerBtn').onclick = closeWeek; $('#scrim').onclick = closeWeek;
   $('#weekOpenBtn').onclick = async () => { const k = S.weekKey; await closeWeek(); go('review', { week: k }); };
+  $('#weekPlanBtn').onclick = async () => { const k = S.weekKey; await closeWeek(); go('plan/' + k); };
   $('#weekTrades').addEventListener('click', async (e) => { const tr = e.target.closest('tr[data-pid]'); if (tr) { await closeWeek(); go('review/' + tr.dataset.pid); } });
 
   $('#tradeSearch').addEventListener('input', (e) => { S.review.q = e.target.value; S.review.limit = 400; renderReview(); });
@@ -1709,6 +2437,7 @@ function bind() {
   };
 
   document.addEventListener('keydown', onKey);
+  bindPlan();
 }
 
 function onKey(e) {
@@ -1716,6 +2445,7 @@ function onKey(e) {
   const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
   if (e.key === 'Escape') {
     if (!$('#lightbox').hidden) { closeLightbox(); return; }
+    if (S.view === 'plan' && P.menu) { P.menu = false; drawPlanTabs(); return; }
     if ($('#weekDrawer').classList.contains('open')) { closeWeek(); return; }
     if (typing) return;
     if (S.view === 'review' && layer && layer.cancel()) return;
@@ -1740,7 +2470,7 @@ function onKey(e) {
 /* =====================================================================
    Start
    ===================================================================== */
-window.__journal = { S, DrawingLayer, normalizeDrawing, computeStats, fmtNum, fmtRub, fmtPct, loadAll, route, getLayer: () => layer, openTrade };
+window.__journal = { S, P, DrawingLayer, normalizeDrawing, computeStats, fmtNum, fmtRub, fmtPct, loadAll, route, getLayer: () => layer, openTrade };
 bind();
 (async () => { await loadAll(); await route(); })();
 })();

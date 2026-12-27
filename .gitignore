@@ -16,3 +16,5 @@ config.json
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+old_code/
